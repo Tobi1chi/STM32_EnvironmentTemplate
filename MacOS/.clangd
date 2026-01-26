@@ -1,0 +1,17 @@
+CompileFlags:
+  Add:
+    - --target=arm-none-eabi
+    - -mcpu=cortex-m3          # 按你的 MCU 修改
+    - -mthumb
+
+    # CMSIS / HAL / USB 头文件路径
+    - -IInc
+    - -IDrivers/CMSIS/Core/Include
+    - -IDrivers/CMSIS/Device/ST/STM32xxxx/Include
+    - -IDrivers/STM32xxxx_HAL_Driver/Inc
+    - -IMiddlewares/ST/STM32_USB_Device_Library/Core/Inc
+    - -IMiddlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc
+
+    # newlib 头文件（关键）
+    - -isystem
+    - /Applications/ArmGNUToolchain/12.3.rel1/arm-none-eabi/arm-none-eabi/include
